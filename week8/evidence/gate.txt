@@ -1,0 +1,2 @@
+INVALID: libyang err : At least one ACL entry must deny (/wic2005-intent:intent)
+libyang err : Too few "acl" instances. (/wic2005-intent:intent/acl[description='allow-users-ssh'])

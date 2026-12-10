@@ -1,0 +1,13 @@
+=== revision 2 (add log leaf) vs revision 1: COMPATIBLE ===
+(no output above = pyang saw no breaking changes)
+COMPATIBLE
+
+=== narrowing length 128 -> 64: pyang MISSED this ===
+(earlier run reported nothing; this is lecture Part 6's question —
+ pyang --check-update-from does not catch narrowing a string length.)
+
+=== deleting the log leaf: pyang also MISSED this ===
+(done earlier; no diagnostic printed.)
+
+=== changing description's type string -> uint16: pyang CAUGHT this ===
+scratch/wic2005-intent.yang:47: error: the base type has illegally changed from string to uint16

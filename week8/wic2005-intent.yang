@@ -1,0 +1,92 @@
+module wic2005-intent {
+  yang-version 1.1;
+  namespace "urn:wic2005:intent";
+  prefix wi;
+  import ietf-inet-types { prefix inet; }
+
+  description "Intent schema for WIC2005 Week 8 (student 0050).";
+
+  revision 2026-12-11 {
+    description "Revision 2: add optional log leaf on acl entries.";
+  }
+  revision 2026-12-10 {
+    description "Initial revision.";
+  }
+
+  container intent {
+    must "count(acl[action='permit']) >= 1" {
+      error-message "At least one ACL entry must permit";
+    }
+    must "count(acl[action='deny']) >= 1" {
+      error-message "At least one ACL entry must deny";
+    }
+    must "count(acl[port]) >= 1" {
+      error-message "At least one ACL entry must have a port";
+    }
+
+    list vlan {
+      key "id";
+      unique "name";
+      min-elements 6;
+      leaf id {
+        type uint16 { range "2..4094"; }
+      }
+      leaf name {
+        type string {
+          length "1..32";
+          pattern "[A-Za-z0-9_-]+";
+        }
+        mandatory true;
+      }
+    }
+
+    list acl {
+      key "description";
+      min-elements 4;
+      leaf description {
+        type string { length "1..128"; }
+        mandatory true;
+      }
+      leaf action {
+        type enumeration {
+          enum permit;
+          enum deny;
+        }
+        mandatory true;
+      }
+      leaf protocol {
+        type enumeration {
+          enum tcp;
+          enum udp;
+          enum icmp;
+          enum any;
+        }
+        default "any";
+      }
+      leaf source {
+        type inet:ipv4-prefix;
+        mandatory true;
+        must "starts-with(., '10.50.')" {
+          error-message "source must be inside 10.50.0.0/16";
+        }
+      }
+      leaf destination {
+        type inet:ipv4-prefix;
+        mandatory true;
+        must "starts-with(., '10.50.')" {
+          error-message "destination must be inside 10.50.0.0/16";
+        }
+      }
+      leaf port {
+        type inet:port-number;
+        must "not(../protocol != 'tcp' and ../protocol != 'udp')" {
+          error-message "port is only allowed on tcp or udp entries";
+        }
+      }
+      leaf log {
+        type boolean;
+        default "false";
+      }
+    }
+  }
+}

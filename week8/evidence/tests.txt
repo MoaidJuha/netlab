@@ -1,0 +1,10 @@
+OK   tests/good.yaml -> VALID
+OK   tests/bad-acl-short.yaml -> INVALID
+OK   tests/bad-no-deny.yaml -> INVALID
+OK   tests/bad-port-icmp.yaml -> INVALID
+OK   tests/bad-source.yaml -> INVALID
+OK   tests/bad-vlan-1.yaml -> INVALID
+OK   tests/bad-vlan-4095.yaml -> INVALID
+OK   tests/bad-vlan-name.yaml -> INVALID
+OK   tests/bad-vlan-short.yaml -> INVALID
+----- 9 passed, 0 failed
